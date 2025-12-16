@@ -51,6 +51,27 @@ assert!(extensions2("application/octet-stream").eq([
 assert_eq!(extension("application/octet-stream").unwrap(), "bin");
 ```
 
+## Updating the Database
+
+This crate uses pre-generated source files ([src/types.rs](src/types.rs) and [src/extensions.rs](src/extensions.rs)) from the [jshttp/mime-db](https://github.com/jshttp/mime-db) database. To update to a newer version:
+
+1. Update the `DB_URL` in [build.rs](build.rs) to point to the desired version
+2. Temporarily enable the build script in [Cargo.toml](Cargo.toml):
+   ```toml
+   build = "build.rs"  # Change from `build = false`
+   ```
+3. Regenerate the files:
+   ```shell
+   cargo clean && cargo build
+   ```
+4. Disable the build script again:
+   ```toml
+   build = false
+   ```
+5. Commit the updated generated files
+
+The build script is disabled by default to avoid requiring build dependencies for users of the crate.
+
 ## License
 
 <sup>
